@@ -64,7 +64,7 @@ A small RAG endpoint, `GET /ask?q=...`, for a public developer knowledge base. T
 
 ### Live questions and responses
 
-The endpoint was not run in this environment because no `.env`, populated PostgreSQL/pgvector table, or Redis service is configured. These are the five questions in `questions.js`; live responses must be recorded after running `npm run questions` against the intended corpus.
+The endpoint was not run in this environment: there is no `.env`, and the required database, Redis, and model configuration variables are not present in the process environment. These are the five questions in `questions.js`; live responses must be recorded after running `npm run questions` against the intended corpus.
 
 1. **What is cache invalidation?** — Not run.
 2. **How do I stop stale cached post pages?** — Not run.
