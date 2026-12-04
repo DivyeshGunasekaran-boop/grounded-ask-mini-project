@@ -46,6 +46,36 @@ A small RAG endpoint, `GET /ask?q=...`, for a public developer knowledge base. T
 - This corpus is public. A private corpus needs authenticated retrieval filters and permission-aware caches.
 - A retained excerpt may omit an answer that exists in the full post. Report that honestly.
 
+## Results
+
+### Offline tests
+
+`npm test` completed successfully:
+
+```text
+✔ retrieval passes vector and model as SQL parameters
+✔ context is bounded and preserves IDs
+✔ generation sends evidence contract and labelled text
+✔ citations are deduplicated, cited only, and constrained to context
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+```
+
+### Live questions and responses
+
+The endpoint was not run in this environment: there is no `.env`, and the required database, Redis, and model configuration variables are not present in the process environment. These are the five questions in `questions.js`; live responses must be recorded after running `npm run questions` against the intended corpus.
+
+1. **What is cache invalidation?** — Not run.
+2. **How do I stop stale cached post pages?** — Not run.
+3. **When should I choose Redis rather than Memcached?** — Not run.
+4. **Why did my query get slower after I added an index?** — Not run.
+5. **Unanswerable:** What is the secret launch date of the fictional Project NeverListed? — Not run; expected to abstain if the corpus has no evidence.
+
+### Interpretation
+
+The offline tests confirm that retrieved evidence is passed as bounded, labelled passages and that returned citation IDs must belong to that context, but they do not establish factual support. I could not identify which live answer was supported or quote its backing source sentence without running the endpoint on the populated corpus. The unanswerable question is designed to return the exact abstention when the passages do not answer it, which is preferable to making up a date. A 6,000-character cap limits text length, not tokens, because tokenization varies with the text and model. A valid citation proves only that the ID was present in the prompt, not that the cited passage actually supports the claim.
+
 ## Submission
 
 Push your branch to **your own fork** and submit your **repository link**. Do not open a Pull Request against this repository. Include in your README: your `npm test` output, the five live responses (mark the unanswerable one), and a short paragraph on citation membership versus claim support. Never commit `.env` or credentials.
